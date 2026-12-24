@@ -306,3 +306,35 @@ footer { background: var(--primary-color); color: #888; text-align: center; padd
         max-width: 200px;
     }
 }
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  header, nav, .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .grid, .catalog-grid, .products-grid, .cards {
+    grid-template-columns: 1fr !important;
+  }
+
+  [style*="min-width"], .container, .wrapper {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
