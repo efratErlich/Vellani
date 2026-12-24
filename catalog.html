@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>קטלוג מוצרים | VELLANI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="logo/jpeg" href="images/logo-v.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        ✨ משלוח חינם לכל הארץ בהזמנה מעל ₪250 | אחריות מלאה לשנתיים ✨
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo/logo-full.jpeg" alt="VELLANI" class="navbar-logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">דף הבית</a></li>
+                <li><a href="catalog.html" class="active">קטלוג מוצרים</a></li>
+                <li><a href="about.html">אודות</a></li>
+                <li><a href="contact.html">צור קשר</a></li>
+            </ul>
+        </nav>
+        <div class="cart-trigger" onclick="toggleCart()">
+            🛒 סל קניות (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>קולקציית החפתים של VELLANI</h1>
+        <p>איכות • יוקרה | עיצובים בלעדיים לכל אירוע</p>
+    </div>
+
+    <section class="section-container">
+        <!-- כפתורי סינון לפי קטגוריה + סרגל מיון -->
+        <div class="controls-bar"
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+            <div class="category-filters" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <button class="filter-btn active" data-filter="all" onclick="filterByCategory('all')">כל
+                    הקטגוריות</button>
+                <button class="filter-btn" data-filter="groom" onclick="filterByCategory('groom')">חתנים</button>
+                <button class="filter-btn" data-filter="events" onclick="filterByCategory('events')">אירועים</button>
+                <button class="filter-btn" data-filter="shabbat" onclick="filterByCategory('shabbat')">שבת</button>
+            </div>
+
+            <div class="filter-bar" style="margin-bottom: 0;">
+                <label for="sort-select">מיין לפי:</label>
+                <select id="sort-select" onchange="sortProducts()">
+                    <option value="popular">הכי פופולרי</option>
+                    <option value="price-low">מחיר: מהנמוך לגבוה</option>
+                    <option value="price-high">מחיר: מהגבוה לנמוך</option>
+                    <option value="alphabet">לפי א'-ב'</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- רשת המוצרים -->
+        <div class="products-grid" id="products-container">
+
+            <!-- 1. טיפת אספרסו -->
+            <div class="product-card" data-category="events shabbat" data-price="100" data-name="טיפת אספרסו"
+                data-popularity="8">
+                <div class="product-img-holder">
+                    <img src="images/espresso-drop.png" alt="טיפת אספרסו - Espresso Drop"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">אירועים | שבת</span>
+                    <h3>טיפת אספרסו</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">זהב, צורת טיפה, אבן חום-כהה עם הילת
+                        אבנים לבנות</p>
+                    <div class="price">₪100</div>
+                    <button class="btn-add" onclick="addToCart('טיפת אספרסו', 100)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 2. אוניקס מלכותי -->
+            <div class="product-card" data-category="groom shabbat" data-price="130" data-name="אוניקס מלכותי"
+                data-popularity="10">
+                <div class="product-badge">פופולרי</div>
+                <div class="product-img-holder">
+                    <img src="images/royal-onyx.png" alt="אוניקס מלכותי - Royal Onyx"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">חתנים | שבת</span>
+                    <h3>אוניקס מלכותי</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">זהב, אובאלי, אבן שחורה במרכז עם הילה
+                        כפולה (לבן ושחור)</p>
+                    <div class="price">₪130</div>
+                    <button class="btn-add" onclick="addToCart('אוניקס מלכותי', 130)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 3. ארכיטקט ספיר -->
+            <div class="product-card" data-category="shabbat" data-price="85" data-name="ארכיטקט ספיר"
+                data-popularity="7">
+                <div class="product-img-holder">
+                    <img src="images/architect-sapphire.png" alt="ארכיטקט ספיר - Architect Sapphire"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">שבת</span>
+                    <h3>ארכיטקט ספיר</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">זהב, מלבני עם חריטות פסים בצדדים, אבן
+                        כחולה מרובעת</p>
+                    <div class="price">₪85</div>
+                    <button class="btn-add" onclick="addToCart('ארכיטקט ספיר', 85)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 4. כתר קוניאק -->
+            <div class="product-card" data-category="groom events" data-price="140" data-name="כתר קוניאק"
+                data-popularity="9">
+                <div class="product-badge holiday">יוקרה</div>
+                <div class="product-img-holder">
+                    <img src="images/cognac-halo.png" alt="כתר קוניאק - Cognac Halo"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">חתנים | אירועים</span>
+                    <h3>כתר קוניאק</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">כסף, אובאלי, אבן חום-קוניאק עם הילת
+                        אבנים לבנות בולטת</p>
+                    <div class="price">₪140</div>
+                    <button class="btn-add" onclick="addToCart('כתר קוניאק', 140)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 5. כתר ספיר -->
+            <div class="product-card" data-category="groom events" data-price="140" data-name="כתר ספיר"
+                data-popularity="9">
+                <div class="product-badge holiday">יוקרה</div>
+                <div class="product-img-holder">
+                    <img src="images/sapphire-halo.png" alt="כתר ספיר - Sapphire Halo"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">חתנים | אירועים</span>
+                    <h3>כתר ספיר</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">זהב, אובאלי, אבן כחול-ספיר עם הילת
+                        אבנים לבנות בולטת</p>
+                    <div class="price">₪140</div>
+                    <button class="btn-add" onclick="addToCart('כתר ספיר', 140)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 6. פרינסס שמפניה -->
+            <div class="product-card" data-category="groom" data-price="140" data-name="פרינסס שמפניה"
+                data-popularity="8">
+                <div class="product-img-holder">
+                    <img src="images/champagne-square.png" alt="פרינסס שמפניה - Champagne Square"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">חתנים</span>
+                    <h3>פרינסס שמפניה</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">זהב, מרובע, אבן בגוון שמפניה-ענבר עם
+                        פסי שיבוץ בצדדים</p>
+                    <div class="price">₪140</div>
+                    <button class="btn-add" onclick="addToCart('פרינסס שמפניה', 140)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 7. מעגל מידנייט -->
+            <div class="product-card" data-category="shabbat" data-price="85" data-name="מעגל מידנייט"
+                data-popularity="6">
+                <div class="product-img-holder">
+                    <img src="images/midnight-circle.png" alt="מעגל מידנייט - Midnight Circle"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">שבת</span>
+                    <h3>מעגל מידנייט</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">זהב, עגול עם מסגרת מעוינים חרוטה, אבן
+                        כחול עמוק</p>
+                    <div class="price">₪85</div>
+                    <button class="btn-add" onclick="addToCart('מעגל מידנייט', 85)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 8. טיפת רויאל ספיר -->
+            <div class="product-card" data-category="events" data-price="120" data-name="טיפת רויאל ספיר"
+                data-popularity="8">
+                <div class="product-img-holder">
+                    <img src="images/royal-sapphire-drop.png" alt="טיפת רויאל ספיר - Royal Sapphire Drop"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">אירועים</span>
+                    <h3>טיפת רויאל ספיר</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">כסף, צורת טיפה, אבן כחול-ספיר עם הילת
+                        אבנים לבנות</p>
+                    <div class="price">₪120</div>
+                    <button class="btn-add" onclick="addToCart('טיפת רויאל ספיר', 120)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 9. טיפת דבש -->
+            <div class="product-card" data-category="events" data-price="120" data-name="טיפת דבש" data-popularity="7">
+                <div class="product-img-holder">
+                    <img src="images/honey-drop.png" alt="טיפת דבש - Honey Drop"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">אירועים</span>
+                    <h3>טיפת דבש</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">זהב, צורת טיפה, אבן בגוון דבש-זהוב עם
+                        הילת אבנים לבנות</p>
+                    <div class="price">₪120</div>
+                    <button class="btn-add" onclick="addToCart('טיפת דבש', 120)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 10. סולאר קלאסי -->
+            <div class="product-card" data-category="shabbat" data-price="100" data-name="סולאר קלאסי"
+                data-popularity="5">
+                <div class="product-img-holder">
+                    <img src="images/solar-crown.png" alt="סולאר קלאסי - Solar Crown"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">שבת</span>
+                    <h3>סולאר קלאסי</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:0.5rem;">זהב, עגול עם חריטת זר/עלים ואבנים
+                        משובצות, אבן לבנה במרכז</p>
+                    <div class="price">₪100</div>
+                    <button class="btn-add" onclick="addToCart('סולאר קלאסי', 100)">הוסף לסל</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- סל קניות צף -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>סל הקניות שלך</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p class="empty-cart-msg">הסל שלך ריק כרגע.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>סה"כ לתשלום:</span>
+                <span id="cart-total-price">₪0</span>
+            </div>
+            <button class="btn-checkout" onclick="openCheckoutModal()">המשך לתשלום</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- מודאל תשלום -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+            <h2>השלמת הזמנה</h2>
+            <form id="checkout-form" onsubmit="handleCheckout(event)">
+                <div class="form-group">
+                    <label>שם מלא</label>
+                    <input type="text" placeholder="ישראל ישראלי" required>
+                </div>
+                <div class="form-group">
+                    <label>מספר טלפון</label>
+                    <input type="tel" placeholder="050-0000000" required>
+                </div>
+                <div class="form-group">
+                    <label>כתובת למשלוח</label>
+                    <input type="text" placeholder="רחוב, מספר בית, עיר" required>
+                </div>
+                <div class="form-group">
+                    <label>אמצעי תשלום</label>
+                    <select required>
+                        <option value="credit">כרטיס אשראי</option>
+                        <option value="bit">Bit / העברה</option>
+                        <option value="phone">נציג יחזור אליי לתשלום טלפוני</option>
+                    </select>
+                </div>
+                <div class="checkout-summary">
+                    <span>סה"כ לתשלום: <strong id="modal-total-price">₪0</strong></span>
+                </div>
+                <button type="submit" class="btn-primary full-width">אישור והזמנה</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="https://wa.me/972500000000?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%A4%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%20VELLANI"
+        class="whatsapp-float" target="_blank" title="דבר איתנו ב-WhatsApp">
+        💬
+    </a>
+
+    <footer>
+        <div>
+            <img src="logo/logo-v.jpeg" alt="VELLANI Symbol" class="footer-logo-img">
+            <p>מותג החפתים המוביל לגבר האלגנטי • &copy; 2026 VELLANI. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

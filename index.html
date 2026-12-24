@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <div>
+            <img src="logo/logo-v.png" alt="VELLANI Symbol" class="footer-logo-img">
+            <p>מותג החפתים המוביל לגבר האלגנטי.</p>
+        </div>
+    </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        ✨ משלוח חינם לכל הארץ בהזמנה מעל ₪250 | אחריות מלאה לשנתיים ✨
+    </div>
+
+    <!-- ניווט עליון -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo/logo-full.jpeg" alt="VELLANI" class="navbar-logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">דף הבית</a></li>
+                <li><a href="catalog.html">קטלוג מוצרים</a></li>
+                <li><a href="about.html">אודות</a></li>
+                <li><a href="contact.html">צור קשר</a></li>
+            </ul>
+        </nav>
+        <div class="cart-trigger" onclick="toggleCart()">
+            🛒 סל קניות (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <!-- באנר ראשי -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="logo/logo-he.jpeg" alt="VELLANI - איכות ויוקרה" class="hero-logo-img">
+            <h1>הפרטים הקטנים שעושים את ההבדל הגדול</h1>
+            <p>קולקציית חפתים בלעדית לגבר האלגנטי. איכות, אלגנטיות וגימור ללא פשרות.</p>
+            <a href="catalog.html" class="btn-primary">לכל הקולקציה</a>
+        </div>
+    </section>
+
+    <!-- קטגוריות ראשיות -->
+    <section class="section-container">
+        <h2 class="section-title">הקולקציות שלנו</h2>
+        <div class="categories-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+
+            <div class="category-card">
+                <div class="category-bg classic-bg"></div>
+                <div class="category-overlay">
+                    <h3>קולקציית חתנים</h3>
+                    <p>נוכחות מלכותית ליום המאושר בחייך</p>
+                    <a href="catalog.html?cat=groom" class="btn-secondary">לצפייה בקולקציה</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-bg holiday-bg"></div>
+                <div class="category-overlay">
+                    <h3>חפתים לאירועים</h3>
+                    <p>עיצובים חגיגיים שמושכים את העין</p>
+                    <a href="catalog.html?cat=events" class="btn-secondary">לצפייה בקולקציה</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-bg" style="background-color: #2b2b2b;"></div>
+                <div class="category-overlay">
+                    <h3>חפתים לשבת</h3>
+                    <p>אלגנטיות נקייה ועל-זמנית</p>
+                    <a href="catalog.html?cat=shabbat" class="btn-secondary">לצפייה בקולקציה</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-bg" style="background-color: #121212; border: 1px solid #D4AF37;"></div>
+                <div class="category-overlay">
+                    <h3>כל הקטגוריות</h3>
+                    <p>צפייה בכל הדגמים של VELLANI</p>
+                    <a href="catalog.html?cat=all" class="btn-secondary">לכל הקטלוג</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- הצצה לדגמים הנבחרים מהקטלוג -->
+    <section class="section-container">
+        <h2 class="section-title">נבחרים מהקולקציה</h2>
+        <p style="text-align: center; color: #666; margin-top: -1rem; margin-bottom: 2rem;">
+            הצצה לדגמים המבוקשים ביותר של VELLANI
+        </p>
+
+        <div class="products-grid">
+
+            <!-- 1. אוניקס מלכותי -->
+            <div class="product-card">
+                <div class="product-badge">פופולרי</div>
+                <div class="product-img-holder">
+                    <img src="images/royal-onyx.png" alt="אוניקס מלכותי - Royal Onyx" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">חתנים | שבת</span>
+                    <h3>אוניקס מלכותי</h3>
+                    <div class="price">₪130</div>
+                    <button class="btn-add" onclick="addToCart('אוניקס מלכותי', 130)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 2. כתר ספיר -->
+            <div class="product-card">
+                <div class="product-badge holiday">יוקרה</div>
+                <div class="product-img-holder">
+                    <img src="images/sapphire-halo.png" alt="כתר ספיר - Sapphire Halo" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">חתנים | אירועים</span>
+                    <h3>כתר ספיר</h3>
+                    <div class="price">₪140</div>
+                    <button class="btn-add" onclick="addToCart('כתר ספיר', 140)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 3. טיפת רויאל ספיר -->
+            <div class="product-card">
+                <div class="product-img-holder">
+                    <img src="images/royal-sapphire-drop.png" alt="טיפת רויאל ספיר - Royal Sapphire Drop" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">אירועים</span>
+                    <h3>טיפת רויאל ספיר</h3>
+                    <div class="price">₪120</div>
+                    <button class="btn-add" onclick="addToCart('טיפת רויאל ספיר', 120)">הוסף לסל</button>
+                </div>
+            </div>
+
+            <!-- 4. ארכיטקט ספיר -->
+            <div class="product-card">
+                <div class="product-img-holder">
+                    <img src="images/architect-sapphire.png" alt="ארכיטקט ספיר - Architect Sapphire" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">שבת</span>
+                    <h3>ארכיטקט ספיר</h3>
+                    <div class="price">₪85</div>
+                    <button class="btn-add" onclick="addToCart('ארכיטקט ספיר', 85)">הוסף לסל</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+            <a href="catalog.html?cat=all" class="btn-primary">לצפייה בכל הקטלוג </a>
+        </div>
+    </section>
+
+    <!-- סל קניות צף & מודאל תשלום -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>סל הקניות שלך</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p class="empty-cart-msg">הסל שלך ריק כרגע.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>סה"כ לתשלום:</span>
+                <span id="cart-total-price">₪0</span>
+            </div>
+            <button class="btn-checkout" onclick="openCheckoutModal()">המשך לתשלום</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- חלון קופץ לתשלום/הזמנה -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+            <h2>השלמת הזמנה</h2>
+            <form id="checkout-form" onsubmit="handleCheckout(event)">
+                <div class="form-group">
+                    <label>שם מלא</label>
+                    <input type="text" placeholder="ישראל ישראלי" required>
+                </div>
+                <div class="form-group">
+                    <label>מספר טלפון</label>
+                    <input type="tel" placeholder="050-0000000" required>
+                </div>
+                <div class="form-group">
+                    <label>כתובת למשלוח</label>
+                    <input type="text" placeholder="רחוב, מספר בית, עיר" required>
+                </div>
+                <div class="form-group">
+                    <label>אמצעי תשלום</label>
+                    <select required>
+                        <option value="credit">כרטיס אשראי</option>
+                        <option value="bit">Bit / העברה</option>
+                        <option value="phone">נציג יחזור אליי לתשלום טלפוני</option>
+                    </select>
+                </div>
+                <div class="checkout-summary">
+                    <span>סה"כ לתשלום: <strong id="modal-total-price">₪0</strong></span>
+                </div>
+                <button type="submit" class="btn-primary full-width">אישור והזמנה</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div>
+            <img src="logo/logo-v.jpeg" alt="VELLANI Symbol" class="footer-logo-img">
+            <p>מותג החפתים המוביל לגבר האלגנטי • &copy; 2026 VELLANI. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

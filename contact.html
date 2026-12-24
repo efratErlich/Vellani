@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>צור קשר | VELLANI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="logo/jpeg" href="images/logo-v.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        ✨ משלוח חינם לכל הארץ בהזמנה מעל ₪250 | אחריות מלאה לשנתיים ✨
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo/logo-full.jpeg" alt="VELLANI" class="navbar-logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">דף הבית</a></li>
+                <li><a href="catalog.html">קטלוג מוצרים</a></li>
+                <li><a href="about.html">אודות</a></li>
+                <li><a href="contact.html" class="active">צור קשר</a></li>
+            </ul>
+        </nav>
+        <div class="cart-trigger" onclick="toggleCart()">
+            🛒 סל קניות (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>נשמח לשמוע ממך</h1>
+        <p>שאלות לגבי מידות, הזמנות מיוחדות, אירועים או שירות לקוחות</p>
+    </div>
+
+    <section class="section-container contact-wrapper">
+        <div class="contact-info">
+            <h3>פרטי התקשרות</h3>
+            <p><strong>כתובת:</strong> שדרות הרוטשילד 45, תל אביב</p>
+            <p><strong>דוא"ל:</strong> support@Vellani.co.il</p>
+            <p><strong>שעות פעילות:</strong> א'-ה' | 09:00 - 18:00</p>
+
+            <div class="whatsapp-direct-box">
+                <h4>צריך תשובה מהירה?</h4>
+                <p>אנחנו זמינים גם בווצאפ למענה מהיר!</p>
+                <a href="https://wa.me/972500000000?text=%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%A4%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%94%D7%9E%D7%95%D7%AA%D7%92%20%D7%94%D7%9E%D7%95%D7%91%D7%9B%D7%99%D7%9C"
+                    target="_blank" class="btn-whatsapp">
+                    📱 שלח הודעה ב-WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- טופס שליחה ישירה למייל דרך Formspree -->
+        <form class="contact-form" action="https://formspree.io/f/your_email_id" method="POST">
+            <h3>שלח לנו הודעה במייל</h3>
+            <div class="form-group">
+                <label>שם מלא</label>
+                <input type="text" name="name" placeholder="הכנס שם מלא" required>
+            </div>
+            <div class="form-group">
+                <label>דואר אלקטרוני שנחזור אליך</label>
+                <input type="email" name="email" placeholder="example@domain.com" required>
+            </div>
+            <div class="form-group">
+                <label>מספר טלפון</label>
+                <input type="tel" name="phone" placeholder="050-0000000">
+            </div>
+            <div class="form-group">
+                <label>הודעה</label>
+                <textarea name="message" rows="5" placeholder="במה נוכל לעזור?" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">שליחת הודעה</button>
+        </form>
+    </section>
+
+    <!-- כפתור WhatsApp צף -->
+    <a href="https://wa.me/972539578800?text=%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%A4%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%94%D7%9E%D7%95%D7%AA%D7%92%20%D7%94%D7%9E%D7%95%D7%91%D7%9B%D7%99%D7%9C"
+        class="whatsapp-float" target="_blank" title="דבר איתנו ב-WhatsApp">
+        💬
+    </a>
+
+    <footer>
+        <div>
+            <img src="logo/logo-v.jpeg" alt="VELLANI Symbol" class="footer-logo-img">
+            <p>מותג החפתים המוביל לגבר האלגנטי • &copy; 2026 VELLANI. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

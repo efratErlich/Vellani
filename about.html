@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הסיפור שלנו | VELLLANI </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="logo/jpeg" href="images/logo-v.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- באנר הודעות עליון -->
+    <div class="announcement-bar">
+        ✨ משלוח חינם לכל הארץ בהזמנה מעל ₪250 | אחריות מלאה לשנתיים ✨
+    </div>
+
+    <!-- ניווט עליון -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo/logo-full.jpeg" alt="VELLANI" class="navbar-logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">דף הבית</a></li>
+                <li><a href="catalog.html">קטלוג מוצרים</a></li>
+                <li><a href="about.html" class="active">אודות</a></li>
+                <li><a href="contact.html">צור קשר</a></li>
+            </ul>
+        </nav>
+        <div class="cart-trigger" onclick="toggleCart()">
+            🛒 סל קניות (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>הסיפור שלנו</h1>
+        <p>אומנות, אלגנטיות ותשומת לב לפרטים הקטנים ביותר</p>
+    </div>
+
+    <section class="section-container about-content">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>התשוקה לייחודיות ולאלגנטיות</h2>
+                <p>מותג <strong>CUFFLINKS</strong> נולד מתוך תשוקה לאופנת גברים עילית ולפרטים הקטנים שהופכים מראה רגיל
+                    לבלתי נשכח. אנו מאמינים שחפתים הם לא רק אביזר - הם הצהרה של סגנון, אישיות ומעמד.</p>
+                <p>כל זוג חפתים בקולקציות שלנו מעוצב במחשבה מעמיקה, עשוי מהחומרים האיכותיים ביותר (כסף סטרלינג 925,
+                    ציפוי זהב יוקרתי, אבני חן וקריסטלים) ועובר בקרת איכות קפדנית.</p>
+
+                <div class="values-grid">
+                    <div class="value-box">
+                        <h3>💎 איכות ללא פשרות</h3>
+                        <p>עמידות גבוהה לאורך שנים וגימור מלוטש ומדויק.</p>
+                    </div>
+                    <div class="value-box">
+                        <h3>🎁 אריזה יוקרתית</h3>
+                        <p>כל מוצר מגיע בקופסת מתנה יוקרתית ומהודרת.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image-holder">
+                תמונת תדמית יוקרתית / תהליך ייצור חפתים
+            </div>
+        </div>
+    </section>
+
+    <!-- סל קניות צף -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>סל הקניות שלך</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p class="empty-cart-msg">הסל שלך ריק כרגע.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>סה"כ לתשלום:</span>
+                <span id="cart-total-price">₪0</span>
+            </div>
+            <button class="btn-checkout" onclick="openCheckoutModal()">המשך לתשלום</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- כפתור WhatsApp צף -->
+    <a href="https://wa.me/972500000000?text=%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%A4%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%94%D7%9E%D7%95%D7%AA%D7%92%20%D7%94%D7%9E%D7%95%D7%91%D7%9B%D7%99%D7%9C"
+        class="whatsapp-float" target="_blank" title="דבר איתנו ב-WhatsApp">
+        💬
+    </a>
+
+    <footer>
+        <div>
+            <img src="logo/logo-v.jpeg" alt="VELLANI Symbol" class="footer-logo-img">
+            <p>מותג החפתים המוביל לגבר האלגנטי • &copy; 2026 VELLANI. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
